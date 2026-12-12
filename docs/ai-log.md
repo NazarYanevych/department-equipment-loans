@@ -40,4 +40,11 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I accepted** | Еxternal `E-mail Service`, and `ADR-001` (transactional `outbox` for e-mails), plus adding `outbox` to the ERD. |
 | **What I rejected, and why** | Rejected adding a separate message broker container, because deploying and monitoring another container is unnecessary for a small department system. |
 
-<!-- Copy the block above for Lab 5. -->
+## Lab 5 — 2026-12-12
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | Shared my implementation of `src/db.py`, `src/loans.py`, and `src/api.py` to consult on SQLite foreign key constraints, structure the `Loan` state machine, and check consistency with Labs 1–4. |
+| **What I accepted** | Accepted mapping `snake_case` database columns to `camelCase` JSON keys in `get()`, enabling `PRAGMA foreign_keys = ON` on connection, and structuring the consistency table in `docs/5-build/README.md`; verified by running `unittest` (12 tests passing). |
+| **What I rejected, and why** | Rejected building a full HTML `Web App` and a background SMTP e-mail worker, keeping the implementation focused on the `UC2 Request Loan` API vertical slice and `outbox` simulation. |
