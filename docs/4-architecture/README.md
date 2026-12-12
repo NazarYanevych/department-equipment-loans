@@ -13,22 +13,24 @@ one model**, exported from it.
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
+| **Web App** | HTML, JavaScript | the pages that students and lab assistants see; no business rules |
+| **API** | Python | every business rule: active loan limit, available quantity, and the `Loan` life cycle |
+| **Database** | SQLite | everything the system must remember, including e-mails waiting to be sent |
 
-## ADR-001 — TODO: the decision, as one short sentence
+## ADR-001 — E-mails are stored first and sent later
 
 **Status:** accepted
 
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
+**Context.** When a student submits a loan request, the lab assistant must be notified by e-mail (`UC2`, step 6). The e-mail service is an external system and can be slow or temporarily unavailable. Extension `6a` requires that the loan request is still saved and the e-mail is sent later.
 
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
+**Decision.** The API does not call the E-mail Service while the student waits. Instead, it writes the notification into the `outbox` table in the same database transaction as the `Loan`. A background job inside the API sends stored e-mails, marks them as sent, and retries on failure.
 
 **Consequences.**
 
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
+- ✓ A loan request is never lost or refused because of an e-mail outage.
+- ✓ The API response to the student is fast and does not block on an external service.
+- ✗ The lab assistant may receive the notification with a short delay.
+- ✗ Adds one more table (`outbox`) and a background job that must be monitored.
+- ✗ An e-mail may be sent twice if the job crashes after sending but before marking the row as sent.
 
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+**Alternatives that were rejected.** Sending the e-mail synchronously inside the request is simpler, but fails or hangs whenever the E-mail Service is down. Publishing to a separate message broker is reliable, but adds another container to deploy and monitor for a small department system.

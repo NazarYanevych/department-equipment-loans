@@ -31,4 +31,13 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I accepted** | Sequence diagram for `UC2 Request Loan`, `Loan` state machine matching `LoanStatus`, and findings F1 (`Approved × cancel`) and F2 (`Cancelled × approve`). |
 | **What I rejected, and why** | Rejected adding an `Expired` state and timeout timer to keep the state machine minimal and aligned with Lab 2. |
 
-<!-- Copy the block above for Lab 4 and Lab 5. -->
+## Lab 4 — 2026-12-12
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | Helped review the Structurizr DSL C4 model, container table, and `ADR-001` in `docs/4-architecture/README.md`. |
+| **What I accepted** | Еxternal `E-mail Service`, and `ADR-001` (transactional `outbox` for e-mails), plus adding `outbox` to the ERD. |
+| **What I rejected, and why** | Rejected adding a separate message broker container, because deploying and monitoring another container is unnecessary for a small department system. |
+
+<!-- Copy the block above for Lab 5. -->

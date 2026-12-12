@@ -94,7 +94,16 @@ erDiagram
         date due_date
         text status
     }
+    outbox {
+        integer id PK
+        text recipient
+        text subject
+        text created_at
+        text sent_at
+    }
 ```
+
+`outbox` holds e-mails waiting to be sent (see [ADR-001](../4-architecture/README.md)). It is a technical table, so it belongs to the ERD and not to the domain class diagram.
 
 ## From the class diagram to the ERD
 

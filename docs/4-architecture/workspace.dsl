@@ -1,30 +1,30 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "Department Equipment Loans" "Manage lending department equipment to students: browse, request, decide, return." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        student = person "Student" "Browses available equipment and requests loans"
+        labAssistant = person "Lab Assistant" "Reviews loan requests and records equipment returns"
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        equipmentLoans = softwareSystem "Department Equipment Loans" "Equipment catalog, loan requests and approvals for one department" {
+            webApp = container "Web App" "Pages for students and lab assistants" "HTML, JavaScript" "Browser"
+            api = container "API" "Business rules and the REST API" "Python"
+            database = container "Database" "Equipment, loans, people, e-mails to send" "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        emailService = softwareSystem "E-mail Service" "Delivers notifications" "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
+        student -> webApp "Browses equipment and requests loans with"
+        labAssistant -> webApp "Decides on loans and records returns with"
         webApp -> api "Calls" "JSON/HTTP"
         api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        api -> emailService "Sends notifications through" "SMTP"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext equipmentLoans "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+        container equipmentLoans "containers" {
             include *
             autolayout tb
         }
