@@ -1,15 +1,14 @@
-# Name of Your System
+# Department Equipment Loans
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+Department Equipment Loans is a small web system for a university department to manage lending lab and study equipment to students. Students can browse available equipment, submit a loan request, and track its status, while a lab assistant approves or declines requests and records returns. Today this is done through paper logs and chat messages, so nobody knows which items are currently free, equipment is sometimes double-booked, and overdue items are hard to track.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Yanevych Nazarii, IPZ-33 |
+| **Roles** | Student, Lab Assistant |
+| **Main use case** | UC2 Request Loan |
+| **Entity with a life cycle** | Loan: Requested → Approved, Declined, Cancelled or Returned |
+| **External system** | E-mail Service |
 
 ## Labs
 
@@ -30,7 +29,7 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
+| BR-1 | An equipment item has a fixed total quantity, at least one. Its available quantity is its total quantity minus its Approved loans. |
+| BR-2 | A student has at most one active loan (Requested or Approved) for the same equipment item. |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->

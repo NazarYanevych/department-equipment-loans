@@ -1,0 +1,26 @@
+@startuml use-case-diagram
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Student" as Student
+actor "Lab Assistant" as Assistant
+
+rectangle "Department Equipment Loans" {
+  usecase "Browse Equipment" as UC1
+  usecase "Request Loan" as UC2
+  usecase "Cancel Loan" as UC3
+  usecase "Decide on Loan" as UC4
+  usecase "Record Return" as UC5
+}
+
+actor "E-mail\nService" as Mail <<system>>
+
+Student -- UC1
+Student -- UC2
+Student -- UC3
+Assistant -- UC4
+Assistant -- UC5
+UC2 -- Mail
+UC3 -- Mail
+UC4 -- Mail
+@enduml
