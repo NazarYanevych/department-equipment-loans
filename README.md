@@ -31,5 +31,7 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 |---|---|
 | BR-1 | An equipment item has a fixed total quantity, at least one. Its available quantity is its total quantity minus its Approved loans. |
 | BR-2 | A student has at most one active loan (Requested or Approved) for the same equipment item. |
+| BR-3 | A lab assistant can approve a loan only while the equipment item has at least one available unit. |
+| BR-4 | A student can cancel a loan while it is Requested or Approved. |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
